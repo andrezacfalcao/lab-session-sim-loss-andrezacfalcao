@@ -1,0 +1,40 @@
+seed: 42
+paths:
+  root: .
+  data_dir: data
+  processed_dir: data/processed
+  raw_dir: data/raw
+  external_dir: data/external
+  models_dir: models
+  outputs_dir: .
+  submission_path: submission.csv
+
+model:
+  base: sentence-transformers/all-MiniLM-L6-v2
+  output_dir: models/minilm6v2_finetuned
+  max_seq_length: 256
+  pooling: mean
+  normalize_embeddings: true
+
+training:
+  num_epochs: 3
+  train_batch_size: 64
+  eval_batch_size: 128
+  learning_rate: 2e-5
+  warmup_ratio: 0.1
+  weight_decay: 0.01
+  gradient_accumulation: 1
+  early_stopping_patience: 2
+  evaluation_steps: 250
+  save_best_only: true
+
+loss:
+  type: cosine
+  label_scale: 5.0
+
+eval:
+  n_splits: 5
+  stratify_bins: 10
+
+device:
+  prefer_cuda: true
